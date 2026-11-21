@@ -20,9 +20,9 @@ flowchart LR
    dark by system preference). See [Theming](Theming) for the contrast check.
 4. **Tests and copy that name the projects**:
    - `tests/content/projects.test.ts` (the list and the live links),
-   - `tests/components/project-card.test.tsx` (the "N live" count),
+   - `tests/components/ProjectCard.test.tsx` (the "N live" count),
    - `e2e/home.spec.ts` and `e2e/projects.spec.ts`,
-   - the introduction in `src/components/home/projects.tsx` and the README.
+   - the introduction in `src/components/home/Projects.tsx` and the README.
 
 ## Checklist
 

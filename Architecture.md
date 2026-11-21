@@ -52,5 +52,5 @@ The globe in the *World* section uses **d3-geo** (orthographic projection) and *
 | `src/components/layout` | header (scroll-spy nav, mobile menu, theme toggle), footer, Vercel telemetry |
 | `src/components/home` | one component per home section, plus its interactive parts |
 | `src/components/projects` | project card, cover visual, documentation blocks, table of contents, pager |
-| `src/components/ui` | icons, rich text, headings, tags, accessible tabs |
+| `src/components/ui` | rich text, headings, tags, accessible tabs, the GitHub mark (the other icons are lucide-react) |
 | `src/lib` | pure logic: rich-text parser, theme, globe maths and renderer, helpers |

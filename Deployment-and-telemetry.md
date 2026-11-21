@@ -19,7 +19,7 @@ The production build includes two Vercel products, both **without cookies**:
 | **Web Analytics** | page views, referrers, countries and devices | the project's *Analytics* tab |
 | **Speed Insights** | Core Web Vitals (LCP, INP, CLS, FCP, TTFB) of real visits, per route | the project's *Speed Insights* tab |
 
-[`vercel-telemetry.tsx`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/components/layout/vercel-telemetry.tsx) renders `<Analytics />` and
+[`VercelTelemetry.tsx`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/components/layout/VercelTelemetry.tsx) renders `<Analytics />` and
 `<SpeedInsights />` only when Vercel makes the build (`VERCEL=1`). Vercel serves their scripts itself, under `/_vercel/…`
 or under a first-party path of the project (`NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH`, which keeps ad blockers from
 breaking them). Outside Vercel those scripts don't exist, so local runs and CI, which build without `VERCEL`, render
