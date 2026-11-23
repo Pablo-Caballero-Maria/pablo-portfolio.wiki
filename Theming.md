@@ -1,16 +1,13 @@
 ## Colour tokens
 
 Colours are CSS variables defined in [`globals.css`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/app/globals.css) and exposed to Tailwind CSS v4
-(`bg-bg`, `text-ink`, `text-muted`, `border-line`…). There are two sets: light, and dark.
+(`bg-bg`, `text-ink`, `text-muted`, `border-line`…). There are two sets: light, the default, and dark. The system's
+preference doesn't matter (since 2.4.0): every visit starts light until the visitor picks dark with the toggle.
 
 ```mermaid
 flowchart LR
-    S{"Stored choice?<br/>localStorage pcm-theme"} -- "light / dark" --> A["&lt;html data-theme&gt;"]
-    S -- "none" --> P{"prefers-color-scheme"}
-    P -- light --> L["light tokens"]
-    P -- dark --> D["dark tokens"]
-    A --> L
-    A --> D
+    S{"Stored choice?<br/>localStorage pcm-theme"} -- "dark" --> D["&lt;html data-theme=dark&gt;<br/>dark tokens"]
+    S -- "light / none" --> L["light tokens"]
 ```
 
 ## No flash
@@ -18,7 +15,8 @@ flowchart LR
 An inline script in `<head>` ([`theme.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/theme.ts)) reads the stored choice and sets
 `<html data-theme>` **before the first paint**. It's a plain `<script>`, not `next/script`, whose
 `beforeInteractive` would queue inline code for Next's runtime. The sun and moon icons of the toggle swap with CSS,
-so the server-rendered HTML is right for both themes. The storage key, `pcm-theme`, is the one the original static
+so the server-rendered HTML is right for both themes; the browser's theme colour (`<meta name="theme-color">`, the
+address bar on phones) follows the choice. The storage key, `pcm-theme`, is the one the original static
 site used, so a choice made there is kept.
 
 ## Project hues

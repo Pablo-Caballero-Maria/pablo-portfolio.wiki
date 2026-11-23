@@ -54,3 +54,15 @@ The globe in the *World* section uses **d3-geo** (orthographic projection) and *
 | `src/components/projects` | project card, cover visual, documentation blocks, table of contents, pager |
 | `src/components/ui` | rich text, headings, tags, accessible tabs, the GitHub mark (the other icons are lucide-react) |
 | `src/lib` | pure logic: rich-text parser, theme, globe maths and renderer, helpers |
+
+## Offline and loading
+
+A service worker built with [Serwist](https://serwist.pages.dev) (`src/sw/worker.ts`, bundled at build time by the
+route `src/app/serwist/[path]/route.ts` into `/serwist/sw.js`) precaches the build's scripts, styles and fonts, the
+world map and the icons, and downloads the home page and every project page when it installs, so the whole site opens
+without a connection after the first visit. Pages are network first (a deploy shows up at once); the photos and
+screenshots reach pages resized by `next/image` and are kept as they are seen (precaching the originals in `public/`
+would only cost bandwidth). A page that isn't saved shows `/~offline`.
+
+While a navigation loads a project page its skeleton shows at once (`src/app/projects/[slug]/loading.tsx`), and the
+globe shows a pulsing disc while d3 and the world map download.
