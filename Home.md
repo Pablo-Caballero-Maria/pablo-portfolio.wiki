@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pablo-portfolio-woad.vercel.app"><img src="https://img.shields.io/badge/visit-the_site-0e7490?logo=vercel" alt="Visit the site"></a>
+  <a href="https://pablo-caballero.vercel.app"><img src="https://img.shields.io/badge/visit-the_site-0e7490?logo=vercel" alt="Visit the site"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/pablo-portfolio/actions/workflows/ci.yml"><img src="https://github.com/Pablo-Caballero-Maria/pablo-portfolio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Pablo-Caballero-Maria/pablo-portfolio/releases"><img src="https://img.shields.io/github/v/release/Pablo-Caballero-Maria/pablo-portfolio" alt="Release"></a>
 </p>
@@ -28,7 +28,7 @@ it's built and how to keep it up to date.
 | --- | --- |
 | Pages | the home page, five project pages, a 404, the sitemap and robots.txt, all prerendered |
 | Projects | 3 live web apps, 2 data studies |
-| Tests | **146** Vitest (lib, content, components, service worker) and **20** Playwright end-to-end |
+| Tests | **166** Vitest (lib, stores, content, components, service worker) and **25** Playwright end-to-end |
 | Theme | light and dark, following the system or the visitor's choice |
 | Telemetry | Vercel Web Analytics and Speed Insights, cookieless, only in production |
 

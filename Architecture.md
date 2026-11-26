@@ -49,7 +49,8 @@ The globe in the *World* section uses **d3-geo** (orthographic projection) and *
 | --- | --- |
 | `src/app` | routes, the root layout, `globals.css`, sitemap, robots, 404 and icon |
 | `src/content` | all the copy, as typed data |
-| `src/components/layout` | header (scroll-spy nav, mobile menu, theme toggle), footer, Vercel telemetry |
+| `src/components/layout` | header (scroll-spy nav, mobile menu, theme toggle), footer, Vercel telemetry, Providers (TanStack Query, motion, the service worker) |
+| `src/stores` | zustand stores: the theme |
 | `src/components/home` | one component per home section, plus its interactive parts |
 | `src/components/projects` | project card, cover visual, documentation blocks, table of contents, pager |
 | `src/components/ui` | rich text, headings, tags, accessible tabs, the GitHub mark (the other icons are lucide-react) |
@@ -66,3 +67,23 @@ would only cost bandwidth). A page that isn't saved shows `/~offline`.
 
 While a navigation loads a project page its skeleton shows at once (`src/app/projects/[slug]/loading.tsx`), and the
 globe shows a pulsing disc while d3 and the world map download.
+
+## State, data, forms and animations
+
+| Piece | Where | What for |
+| --- | --- | --- |
+| **zustand** | `src/stores/theme.ts` | the theme, shared by everything that changes it; it applies the choice and remembers it |
+| **TanStack Query** | `src/lib/globe/world-map.ts` | the globe's world map and drawing code, downloaded once when the globe first shows |
+| **Zod** | `src/lib/zod.ts` | the world map (checked before d3 trusts it) and the contact form; it runs without `eval` (the CSP forbids it), and ESLint makes every import go through this module |
+| **React Hook Form** | `src/components/home/ContactForm.tsx` | *Write to me*: a valid message opens the visitor's e-mail app ready to send (the site has no server) |
+| **Motion** | `src/lib/motion.ts` | the country's story, the globe's tooltip and the form's messages; only what appears after an action, nothing with reduced motion |
+
+## Security
+
+Every response carries the headers of `src/lib/security-headers.ts` (applied in `next.config.ts`): a **Content Security
+Policy** (scripts, styles, fonts, images and connections only from the site itself; Vercel's toolbar on previews only;
+no framing; forms only to the site), **HSTS**, `nosniff`, `X-Frame-Options`, `Referrer-Policy`,
+`Cross-Origin-Opener-Policy` and a `Permissions-Policy` that grants nothing. Scripts still allow `'unsafe-inline'`: every
+page is prerendered, and the data Next.js puts in inline scripts could only be authorised with a per-request nonce,
+which would mean rendering each visit. The **Vercel Firewall** adds DDoS mitigation, a rule that logs scanners' probes
+(WordPress, `.env`, `.git`…) and the Bot Protection and AI Bots rulesets, in log mode.

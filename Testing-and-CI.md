@@ -2,13 +2,15 @@
 
 | Suite | Tests | Where | What it covers |
 | --- | ---: | --- | --- |
-| Vitest · lib | 45 | `tests/lib` | the rich-text parser, the theme (light by default), the globe's rotation maths, small helpers |
+| Vitest · lib | 60 | `tests/lib` | the rich-text parser, the theme (light by default), the globe's rotation maths and world map (zod), the contact form's rules, the security headers, small helpers |
+| Vitest · stores | 3 | `tests/stores` | the theme's zustand store |
 | Vitest · content | 66 | `tests/content` | data integrity (see [Content model](Content-model#what-the-tests-check)) |
-| Vitest · components | 32 | `tests/components` | pages (the offline page and a project page's skeleton too), project cards and interactive parts, with Testing Library in jsdom |
+| Vitest · components | 34 | `tests/components` | pages (the offline page and a project page's skeleton too), project cards, the contact form and interactive parts, with Testing Library in jsdom |
 | Vitest · sw | 3 | `tests/sw` | the service worker: the pages it downloads, what it treats as a page, the offline page's revision |
-| Playwright | 20 | `e2e/` | the home page, the theme, the globe, every project page and opening an unvisited page offline, against the production build |
+| Playwright | 25 | `e2e/` | the home page, the theme, the globe, the contact form, every project page, opening an unvisited page offline and the security headers (and that the CSP blocks a foreign script), against the production build |
 
-The end-to-end tests use a `page` fixture that **fails the test on any console error or uncaught exception**, so a
+The end-to-end tests use a `page` fixture that **fails the test on any console error, uncaught exception or Content
+Security Policy violation**, so a
 broken script or a hydration mismatch can't slip through.
 
 ```bash
