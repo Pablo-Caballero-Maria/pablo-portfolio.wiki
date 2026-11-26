@@ -36,6 +36,7 @@ it's built and how to keep it up to date.
 pie showData
     title Vitest tests by folder
     "content (data integrity)" : 66
-    "lib (pure logic)" : 44
-    "components" : 30
+    "lib (pure logic)" : 60
+    "components" : 34
+    "stores and service worker" : 6
 ```
