@@ -25,7 +25,7 @@ flowchart TB
 | Decision | Why |
 | --- | --- |
 | **Server components by default** | the HTML arrives complete; only the parts that react to the visitor ship JavaScript |
-| Filters set a `data-*` attribute | the experience filter only sets `data-filter` on a server-rendered list, and CSS dims the rest |
+| Filters set a `data-*` attribute | the experience filter only sets `data-filter` on a server-rendered list, and a `data-[filter=…]` utility dims the rest |
 | **Content is data** | no copy lives in components: see [Content model](Content-model) |
 | `next/image` with explicit sizes | AVIF/WebP at the right width, no layout shift |
 | `next/font` | fonts self-hosted at build time: the visitor's browser never calls Google |
@@ -53,7 +53,7 @@ The globe in the *World* section uses **d3-geo** (orthographic projection) and *
 
 | Folder | Contents |
 | --- | --- |
-| `src/app` | routes, the root layout, `globals.css`, sitemap, robots, 404 and icon |
+| `src/app` | routes, the root layout, `globals.css` (Tailwind's configuration only), sitemap, robots, 404 and icon |
 | `src/content` | all the copy, as typed data |
 | `src/components/layout` | header (scroll-spy nav, mobile menu, theme toggle), footer, Vercel telemetry, Providers (TanStack Query, motion, the service worker) |
 | `src/stores` | zustand stores: the theme |

@@ -1,7 +1,9 @@
 ## Colour tokens
 
-Colours are CSS variables defined in [`globals.css`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/app/globals.css) and exposed to Tailwind CSS v4
-(`bg-bg`, `text-ink`, `text-muted`, `border-line`…). There are two sets: light, the default, and dark. The system's
+Colours are Tailwind CSS v4 theme variables in [`globals.css`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/app/globals.css)
+(`bg-bg`, `text-ink`, `text-muted`, `border-line`…), which holds only Tailwind's configuration: every style is a
+utility class. There are two sets: light, the default, in `@theme`, and dark, which replaces them under
+`<html data-theme="dark">` (`@layer theme` with `@variant dark`). The system's
 preference doesn't matter (since 2.4.0): every visit starts light until the visitor picks dark with the toggle.
 
 ```mermaid
@@ -14,7 +16,7 @@ flowchart LR
 
 An inline script in `<head>` ([`theme.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/theme.ts)) reads the stored choice and sets
 `<html data-theme>` **before the first paint**. It's a plain `<script>`, not `next/script`, whose
-`beforeInteractive` would queue inline code for Next's runtime. The sun and moon icons of the toggle swap with CSS,
+`beforeInteractive` would queue inline code for Next's runtime. The sun and moon icons of the toggle swap with the `dark:` variant,
 so the server-rendered HTML is right for both themes; the browser's theme colour (`<meta name="theme-color">`, the
 address bar on phones) follows the choice. The storage key, `pcm-theme`, is the one the original static
 site used, so a choice made there is kept.
@@ -31,9 +33,10 @@ Each project has its own hue, text-safe on the page background and on cards in b
 | Molecular activity prediction | `molecula` | `#5646d1` | `#a99eff` |
 | Milan CDR analytics | `milan` | `#2160c4` | `#74abff` |
 
+Each is a `--color-hue-<name>` token of both themes (`@theme static`, so it is emitted although no class names it).
 `projectHueStyle()` sets the hue as `--project` on a card or page, and the `text-project`, `bg-project` and
-`border-project` utilities read it. A new hue should keep a contrast ratio of at least 4.5:1 against `--bg`,
-`--surface` and `--raised` in both themes (the current ones are between 4.6 and 10).
+`border-project` utilities read it. A new hue should keep a contrast ratio of at least 4.5:1 against `bg`,
+`surface` and `raised` in both themes (the current ones are between 4.6 and 10).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Pablo-Caballero-Maria/pablo-portfolio/main/docs/img/home-dark.webp">

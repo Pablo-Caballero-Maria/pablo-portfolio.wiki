@@ -16,8 +16,9 @@ flowchart LR
    `deployment` to `{ kind: "live", url }` or `{ kind: "local", note }`, write three `highlights`, the `stack` and at
    least four `sections` of blocks. Base every fact on the project's README, report or results.
 3. **Register it**: add it to `projects` in `src/content/projects/index.ts` (deployed projects first), its hue to
-   `ProjectHue` in `types.ts` and `--hue-<name>` to `src/app/globals.css` in the three places (light, dark, and
-   dark by system preference). See [Theming](Theming) for the contrast check.
+   `ProjectHue` in `types.ts` and `--color-hue-<name>` to `src/app/globals.css` twice, light (`@theme static`) and
+   dark (`@layer theme`); `tests/content/project-hues.test.ts` checks both. See [Theming](Theming) for the contrast
+   check.
 4. **Tests and copy that name the projects**:
    - `tests/content/projects.test.ts` (the list and the live links),
    - `tests/components/ProjectCard.test.tsx` (the "N live" count),

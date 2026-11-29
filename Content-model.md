@@ -59,7 +59,8 @@ The documentation is a list of **sections** made of **blocks**:
 
 `tests/content` checks the data itself: every image exists with exactly the size it declares and has alt text, every
 country is on the world map, tables have a cell per column, section anchors are unique, links are secure, projects
-link to their public repository, and only deployed projects link to a live site.
+link to their public repository, only deployed projects link to a live site, and every project's hue is a colour of
+both themes in `globals.css`.
 
 > [!TIP]
 > Project facts come from each project's README, report and results, and must stay in step with the repository: if a
