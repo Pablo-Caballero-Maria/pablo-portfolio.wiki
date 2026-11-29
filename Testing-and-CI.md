@@ -2,12 +2,12 @@
 
 | Suite | Tests | Where | What it covers |
 | --- | ---: | --- | --- |
-| Vitest · lib | 60 | `tests/lib` | the rich-text parser, the theme (light by default), the globe's rotation maths and world map (zod), the contact form's rules, the security headers, small helpers |
+| Vitest · lib | 70 | `tests/lib` | the rich-text parser, the theme (light by default), the globe's rotation maths, world map (zod), projection, Web Worker (through Comlink over a `MessageChannel`) and renderer, the contact form's rules, the security headers, small helpers |
 | Vitest · stores | 3 | `tests/stores` | the theme's zustand store |
 | Vitest · content | 66 | `tests/content` | data integrity (see [Content model](Content-model#what-the-tests-check)) |
 | Vitest · components | 34 | `tests/components` | pages (the offline page and a project page's skeleton too), project cards, the contact form and interactive parts, with Testing Library in jsdom |
-| Vitest · sw | 3 | `tests/sw` | the service worker: the pages it downloads, what it treats as a page, the offline page's revision |
-| Playwright | 25 | `e2e/` | the home page, the theme, the globe, the contact form, every project page, opening an unvisited page offline and the security headers (and that the CSP blocks a foreign script), against the production build |
+| Vitest · sw | 4 | `tests/sw` | the service worker: the pages it downloads, what it treats as a page, the offline page's revision, worker scripts served with their URL |
+| Playwright | 25 | `e2e/` | the home page, the theme, the globe, the contact form, every project page, opening an unvisited page offline (and the globe, its worker from the cache) and the security headers (and that the CSP blocks a foreign script), against the production build |
 
 The end-to-end tests use a `page` fixture that **fails the test on any console error, uncaught exception or Content
 Security Policy violation**, so a

@@ -28,7 +28,7 @@ it's built and how to keep it up to date.
 | --- | --- |
 | Pages | the home page, five project pages, a 404, the sitemap and robots.txt, all prerendered |
 | Projects | 3 live web apps, 2 data studies |
-| Tests | **166** Vitest (lib, stores, content, components, service worker) and **25** Playwright end-to-end |
+| Tests | **177** Vitest (lib, stores, content, components, service worker) and **25** Playwright end-to-end |
 | Theme | light and dark, following the system or the visitor's choice |
 | Telemetry | Vercel Web Analytics and Speed Insights, cookieless, only in production |
 

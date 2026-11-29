@@ -14,7 +14,7 @@ flowchart TB
         T["theme toggle"]
         M["menus · scroll-spy nav"]
         F["experience filter · tabs"]
-        G["globe (d3-geo, lazy)"]
+        G["globe (d3-geo in a Web Worker, lazy)"]
         R["photo viewer · copy button"]
     end
     L --> H
@@ -35,8 +35,14 @@ flowchart TB
 The globe in the *World* section uses **d3-geo** (orthographic projection) and **topojson** with the world-atlas
 `countries-110m.json`, loaded only when the section mounts.
 
-- It draws outside React ([`globe-renderer.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/globe-renderer.ts)) because it repaints about
-  180 country paths every frame.
+- The projection runs in a **Web Worker** ([`globe.worker.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/globe.worker.ts),
+  [`globe-api.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/globe-api.ts),
+  [`projector.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/projector.ts)), called through
+  [Comlink](https://github.com/GoogleChromeLabs/comlink): it downloads the map, checks it with zod and computes the ~180
+  country paths of every rotation (about 6.5 ms per frame), off the page's main thread.
+- The page draws outside React ([`globe-renderer.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/globe-renderer.ts)): it keeps the
+  rotation and the pointer and sets the paths the worker sends back, one frame at a time (while one is computed,
+  only the latest rotation is kept for the next), which is much cheaper than re-rendering them through React.
 - Its rotation maths is pure and unit-tested ([`math.ts`](https://github.com/Pablo-Caballero-Maria/pablo-portfolio/blob/main/src/lib/globe/math.ts)): dragging, the tilt limit
   (±70°) and the turn that brings a chosen country to the front.
 - It pauses when off-screen and respects `prefers-reduced-motion`.
